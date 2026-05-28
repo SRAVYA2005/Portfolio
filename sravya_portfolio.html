@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guddanti Sravya</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --cream: #f5f0e8;
+    --cream-mid: #ede7d9;
+    --accent: #c8965c;
+    --accent-light: #e8b97a;
+    --text-primary: #0d1b2a;
+    --text-secondary: #4a5568;
+    --text-muted: #8a97a8;
+    --white: #ffffff;
+    --border: rgba(13,27,42,0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,240,232,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--navy); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero {
+    min-height: 100vh; background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 0 8%; gap: 4rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -30%; right: -10%;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,92,0.12) 0%, transparent 70%); pointer-events: none;
+  }
+  .hero-text { animation: fadeUp 0.8s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .hero-name { font-family: 'DM Serif Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); color: var(--white); line-height: 1.1; margin-bottom: 0.5rem; }
+  .hero-name em { font-style: italic; color: var(--accent-light); }
+  .hero-subtitle { font-size: 0.92rem; color: rgba(255,255,255,0.45); margin-bottom: 2rem; font-weight: 300; letter-spacing: 0.03em; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .hero-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.15); padding: 0.3rem 0.8rem; border-radius: 3px; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: var(--white); padding: 0.8rem 1.8rem; border: none; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.7); padding: 0.8rem 1.8rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right { display: flex; flex-direction: column; gap: 1rem; animation: fadeUp 0.8s 0.2s ease both; }
+  .stat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.2rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--accent-light); line-height: 1; min-width: 65px; }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+  section { padding: 6rem 8%; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.7rem; }
+  .section-heading { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--navy); line-height: 1.15; }
+  .divider { width: 40px; height: 2px; background: var(--accent); margin: 0.8rem 0 2.5rem; }
+
+  /* ABOUT */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-details { display: flex; flex-direction: column; gap: 0; }
+  .about-row { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+  .about-row:last-child { border-bottom: none; }
+  .about-row-icon { font-size: 1rem; width: 24px; flex-shrink: 0; text-align: center; }
+  .about-row-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; min-width: 90px; }
+  .about-row-value { font-size: 0.88rem; color: var(--text-primary); font-weight: 500; }
+  .about-row-value a { color: var(--accent); text-decoration: none; }
+  .about-row-value a:hover { text-decoration: underline; }
+
+  .role-list { display: flex; flex-direction: column; gap: 0; }
+  .role-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+  .role-row:last-child { border-bottom: none; }
+  .role-badge { background: var(--navy); color: var(--accent-light); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; padding: 0.3rem 0.55rem; border-radius: 4px; flex-shrink: 0; min-width: 42px; text-align: center; }
+  .role-title { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.15rem; }
+  .role-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+  /* SKILLS */
+  #skills { background: var(--navy); }
+  #skills .section-heading { color: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .skill-category { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 1.5rem; }
+  .skill-category h3 { font-size: 0.7rem; font-weight: 600; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.8); padding: 0.3rem 0.7rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
+
+  /* PROJECTS */
+  #projects { background: var(--cream-mid); }
+  .projects-grid { display: grid; gap: 1.2rem; }
+  .project-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.8rem 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: start; transition: box-shadow 0.2s, transform 0.2s; }
+  .project-card:hover { box-shadow: 0 6px 24px rgba(13,27,42,0.09); transform: translateY(-2px); }
+  .project-number { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .project-name { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--navy); margin-bottom: 0.8rem; line-height: 1.3; }
+  .project-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
+  .project-meta-item { font-size: 0.78rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.3rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .tech-pill { font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; background: rgba(13,27,42,0.05); color: var(--navy); padding: 0.2rem 0.6rem; border-radius: 3px; border: 1px solid rgba(13,27,42,0.1); }
+  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--accent); text-decoration: none; letter-spacing: 0.03em; }
+  .project-link:hover { text-decoration: underline; }
+  .project-arrow { width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-muted); font-size: 1rem; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .project-card:hover .project-arrow { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+  /* EDUCATION */
+  #education { background: var(--cream); }
+  .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+  .edu-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+  .edu-institution { font-weight: 600; font-size: 0.92rem; color: var(--navy); margin-bottom: 0.2rem; }
+  .edu-degree { font-size: 0.82rem; color: var(--text-secondary); }
+  .edu-grade { font-family: 'DM Serif Display', serif; font-size: 1.45rem; color: var(--accent); text-align: right; line-height: 1; }
+  .edu-year { font-size: 0.72rem; color: var(--text-muted); text-align: right; margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace; }
+
+  /* CONTACT */
+  #contact { background: var(--navy); }
+  #contact .section-heading { color: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+  .contact-list { display: flex; flex-direction: column; gap: 0; margin-top: 0.5rem; }
+  .contact-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-icon { width: 38px; height: 38px; background: rgba(200,150,92,0.12); border: 1px solid rgba(200,150,92,0.2); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.95rem; }
+  .contact-label { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.15rem; }
+  .contact-value { font-size: 0.88rem; color: rgba(255,255,255,0.82); }
+  .contact-value a { color: inherit; text-decoration: none; }
+  .contact-value a:hover { color: var(--accent); }
+  .contact-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 2.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .form-group input, .form-group textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 0.7rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.87rem; color: rgba(255,255,255,0.85); outline: none; transition: border-color 0.2s; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.22); }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .btn-send { width: 100%; background: var(--accent); color: var(--white); padding: 0.85rem; border: none; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 0.3rem; }
+  .btn-send:hover { background: var(--accent-light); }
+  .form-note { font-size: 0.72rem; color: rgba(255,255,255,0.25); text-align: center; margin-top: 0.8rem; }
+
+  footer { background: #070f18; padding: 1.8rem 8%; display: flex; align-items: center; justify-content: space-between; }
+  .footer-name { font-family: 'DM Serif Display', serif; font-size: 0.95rem; color: rgba(255,255,255,0.55); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.76rem; color: rgba(255,255,255,0.28); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 8rem 6% 5rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 6%; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .quick-facts { grid-template-columns: 1fr 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-arrow { display: none; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-grade, .edu-year { text-align: left; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">GS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">// nitc · eee · 2026</p>
+    <h1 class="hero-name">Guddanti <em>Sravya</em></h1>
+    <p class="hero-subtitle">NIT Calicut &nbsp;·&nbsp; B.Tech EEE &nbsp;·&nbsp; CGPA 8.26 &nbsp;·&nbsp; Final Year</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Python</span>
+      <span class="hero-tag">SQL</span>
+      <span class="hero-tag">Power BI</span>
+      <span class="hero-tag">Machine Learning</span>
+      <span class="hero-tag">JavaScript</span>
+      <span class="hero-tag">AI Tools</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">8.26</div>
+      <div class="stat-label">CGPA at NIT Calicut<br>through Semester 8</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Accuracy — multi-crop<br>disease classification model</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3.9K+</div>
+      <div class="stat-label">Customer transactions<br>analysed end-to-end</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Public GitHub<br>repositories</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label">// about</p>
+      <h2 class="section-heading">Guddanti Sravya</h2>
+      <div class="divider"></div>
+      <div class="about-details">
+        <div class="about-row">
+          <span class="about-row-icon">📍</span>
+          <span class="about-row-label">Location</span>
+          <span class="about-row-value">Chirala, Andhra Pradesh, India</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-icon">🎓</span>
+          <span class="about-row-label">Institution</span>
+          <span class="about-row-value">NIT Calicut — B.Tech EEE (2022–2026)</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-icon">📧</span>
+          <span class="about-row-label">Email</span>
+          <span class="about-row-value"><a href="mailto:gsravya2005@gmail.com">gsravya2005@gmail.com</a></span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-icon">📞</span>
+          <span class="about-row-label">Phone</span>
+          <span class="about-row-value">+91 9030039399</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-icon">🌐</span>
+          <span class="about-row-label">Languages</span>
+          <span class="about-row-value">English · Telugu · Hindi · French (basic)</span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-icon">🔗</span>
+          <span class="about-row-label">GitHub</span>
+          <span class="about-row-value"><a href="https://github.com/SRAVYA2005" target="_blank">github.com/SRAVYA2005</a></span>
+        </div>
+        <div class="about-row">
+          <span class="about-row-icon">🏐</span>
+          <span class="about-row-label">Interests</span>
+          <span class="about-row-value">Books · Badminton · AI Tools · Music</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">// highlights</p>
+      <h2 class="section-heading">At a Glance</h2>
+      <div class="divider"></div>
+      <div class="role-list">
+        <div class="role-row">
+          <div class="role-badge">CR</div>
+          <div>
+            <div class="role-title">Class Representative</div>
+            <div class="role-sub">Semester V · NIT Calicut · 60+ students</div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-badge">SGC</div>
+          <div>
+            <div class="role-title">Member, Student Guidance Cell</div>
+            <div class="role-sub">NIT Calicut · Organised workshops, guided juniors on academics</div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-badge">RC</div>
+          <div>
+            <div class="role-title">Runtime Committee Member</div>
+            <div class="role-sub">Tathva '24 · NIT Calicut · 10,000+ participants</div>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-badge">SAC</div>
+          <div>
+            <div class="role-title">Help Desk Volunteer</div>
+            <div class="role-sub">Students Affairs Council · NIT Calicut</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-label">// skills</p>
+  <h2 class="section-heading" style="color:var(--white);">Skills & Tools</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <h3>Data & Analytics</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>BI & Visualisation</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">MS Excel</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Machine Learning</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">MobileNetV2</span>
+        <span class="skill-tag">Transfer Learning</span>
+        <span class="skill-tag">CNN</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Dev & Tools</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Google Colab</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-label">// projects</p>
+  <h2 class="section-heading">What I've Built</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div>
+        <p class="project-number">01 · Analytics</p>
+        <h3 class="project-name">Customer Behaviour & Revenue Analysis</h3>
+        <div class="project-meta">
+          <span class="project-meta-item">📊 3,900+ transactions</span>
+          <span class="project-meta-item">🔍 Segmentation · Revenue leakage · Power BI dashboard</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">PostgreSQL</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">Power BI</span>
+        </div>
+        <a class="project-link" href="https://github.com/SRAVYA2005/customer_behavior_analysis" target="_blank">↗ View on GitHub</a>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <p class="project-number">02 · Machine Learning</p>
+        <h3 class="project-name">Agricultural Disease Risk — Multi-Crop Classification</h3>
+        <div class="project-meta">
+          <span class="project-meta-item">🌾 4 crop types · 97–100% per-crop accuracy · 98% generalised</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">MobileNetV2</span>
+          <span class="tech-pill">TensorFlow</span>
+          <span class="tech-pill">Transfer Learning</span>
+          <span class="tech-pill">Google Colab</span>
+        </div>
+        <a class="project-link" href="https://github.com/SRAVYA2005/Multi_crop_disease_identification_using_CNN" target="_blank">↗ View on GitHub</a>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <p class="project-number">03 · Browser Automation</p>
+        <h3 class="project-name">Auto Clicker Pro — Browser Automation Tool</h3>
+        <div class="project-meta">
+          <span class="project-meta-item">🖱️ Chrome Extension MV3 · Configurable intervals · Keyboard shortcuts · State persistence</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-pill">JavaScript ES6+</span>
+          <span class="tech-pill">Chrome Extension MV3</span>
+          <span class="tech-pill">HTML5</span>
+          <span class="tech-pill">CSS3</span>
+        </div>
+        <a class="project-link" href="https://github.com/SRAVYA2005/Auto-Clicker-Pro-Browser-Automation-Tool" target="_blank">↗ View on GitHub</a>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <p class="section-label">// education</p>
+  <h2 class="section-heading">Academic Background</h2>
+  <div class="divider"></div>
+  <div class="edu-list">
+    <div class="edu-card">
+      <div>
+        <div class="edu-institution">National Institute of Technology Calicut, Kerala</div>
+        <div class="edu-degree">B.Tech · Electrical & Electronics Engineering · 2022–2026</div>
+      </div>
+      <div>
+        <div class="edu-grade">8.26</div>
+        <div class="edu-year">CGPA</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-institution">Sri Chaitanya Junior College, Vijayawada</div>
+        <div class="edu-degree">Class XII · 2020–2022</div>
+      </div>
+      <div>
+        <div class="edu-grade">97.8%</div>
+        <div class="edu-year">978 / 1000</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-institution">Sri Chaitanya High School, Chirala</div>
+        <div class="edu-degree">Class X · 2019–2020</div>
+      </div>
+      <div>
+        <div class="edu-grade">100%</div>
+        <div class="edu-year">600 / 600</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">// contact</p>
+  <h2 class="section-heading" style="color:var(--white);">Get in Touch</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-list">
+      <div class="contact-row">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:gsravya2005@gmail.com">gsravya2005@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 9030039399</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value"><a href="https://github.com/SRAVYA2005" target="_blank">github.com/SRAVYA2005</a></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Chirala, Andhra Pradesh, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="f-name" placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" id="f-email" placeholder="jane@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" id="f-subject" placeholder="Subject">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="f-message" placeholder="Your message..."></textarea>
+      </div>
+      <button class="btn-send" onclick="sendEmail()">Send Message →</button>
+      <p class="form-note">Opens your email client with the message pre-filled.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Guddanti Sravya</div>
+  <div class="footer-links">
+    <a href="https://github.com/SRAVYA2005" target="_blank">GitHub</a>
+    <a href="mailto:gsravya2005@gmail.com">Email</a>
+    <a href="#projects">Projects</a>
+  </div>
+</footer>
+
+<script>
+function sendEmail() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const subject = document.getElementById('f-subject').value.trim() || 'Portfolio Enquiry';
+  const message = document.getElementById('f-message').value.trim();
+  if (!name || !email || !message) { alert('Please fill in your name, email, and message.'); return; }
+  const body = `Hi Sravya,\n\n${message}\n\nFrom: ${name}\nReply to: ${email}`;
+  window.location.href = `mailto:gsravya2005@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.project-card, .edu-card, .skill-category, .stat-card, .fact-card').forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
